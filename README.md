@@ -18,7 +18,19 @@ Long-tail Solana tokens are where most retail losses happen: thin liquidity, hyp
 
 ## Run it
 
-Open `index.html` in any browser (or serve the folder with any static host). Press **Refresh live data** to pull live prices from the CoinGecko public API. No build step, no funds, **no API keys in the client**. The public endpoint is rate-limited without a key; a registered builder's free Analyst plan raises limits (a production version would call it through a small proxy so the key never ships in the client).
+Open `index.html` in any browser (or serve the folder with any static host). Press **Refresh live data** to pull live prices from the CoinGecko public API. No build step, no funds, **no API keys in the client** (see `.env.example` — no key is required; it only documents an optional keyed plan for forks of the settlement script). The public endpoint is rate-limited without a key; a registered builder's free Analyst plan raises limits (a production version would call it through a small proxy so the key never ships in the client).
+
+## How Solana is used
+
+- **Read-only wallet connect**: Phantom connect is read-only — the app never requests a signature or transaction, and no funds ever move.
+- **On-chain verifiable record**: settled paper positions are hashed (SHA-256 over the position JSON) and anchored to **Solana devnet** via the SPL Memo program, so any result can be checked publicly on the explorer (see the settled JUP vs BTC record below). Devnet only, test SOL.
+- **Solana-native scope**: the screened universe is Solana long-tail tokens; positions are token-vs-BTC predictions settled from live prices.
+
+## Screenshots
+
+![Token grid with transparent risk scores](screenshots/1-token-grid-risk-scores.png)
+![Paper position and devnet-anchored proof](screenshots/2-paper-position-proof.png)
+![Live CoinGecko data view](screenshots/3-live-data-top.png)
 
 ## Verifiable devnet record
 
@@ -35,7 +47,7 @@ The memo contains the position hash; recomputing SHA-256 over the published posi
 
 A 88-second demo video (screen recording + English voiceover and subtitles) walks through: the long-tail risk problem → live CoinGecko refresh and the transparent risk score → watchlist + paper position → settlement and the devnet verifiable record → closing. Watch it here: https://ariefkurniax.github.io/tailscope/demo.mp4 (also in this repo as `demo.mp4`).
 
-## How it uses the CoinGecko API
+## How CoinGecko API is used
 
 - `GET /api/v3/coins/markets` — live price, market cap, 24h volume/change, ATH distance for the Solana token set + BTC settlement price.
 - `GET /api/v3/coins/{id}/market_chart` — 7-day-ago entry prices for the settled demo position.
