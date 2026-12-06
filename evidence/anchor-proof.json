@@ -1,0 +1,44 @@
+{
+  "cluster": "devnet",
+  "rpc": "https://api.devnet.solana.com",
+  "memoProgram": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+  "walletPubkey": "Dryy5H7pcwBxCvcQ6AFLdpgizpMdSzHWC96sCzwe85jh",
+  "txSignature": "5cedzT65aeu8qCX5G8GLPfbaYErJ7dizQzMrspFh3tvwwim6QfHZ9JLrSD4VowiBT99VbZ7s4EnxBLs1eiJfbVEH",
+  "explorerUrl": "https://explorer.solana.com/tx/5cedzT65aeu8qCX5G8GLPfbaYErJ7dizQzMrspFh3tvwwim6QfHZ9JLrSD4VowiBT99VbZ7s4EnxBLs1eiJfbVEH?cluster=devnet",
+  "slot": 530041110,
+  "confirmationStatus": "finalized",
+  "memo": "\"TailScope settled paper position anchor v1 | sha256:861a9d9b3caacc6e2311bdf9036e2dbf9c9fb2ada6ff61e29ad0e29f691c9fa7 | JUP vs BTC 7d | pick:YES result:YES_WINS rel:7.8409pp | entry:2026-11-29T06:00:00.000Z settle:2026-12-06T05:57:18.404Z | source:CoinGecko | devnet demo, no funds\"",
+  "positionSha256": "861a9d9b3caacc6e2311bdf9036e2dbf9c9fb2ada6ff61e29ad0e29f691c9fa7",
+  "position": {
+    "app": "TailScope",
+    "kind": "paper-prediction-settled-demo",
+    "question": "Will JUP beat BTC in 7 days?",
+    "pick": "YES",
+    "token": {
+      "id": "jupiter-exchange-solana",
+      "symbol": "JUP"
+    },
+    "entry": {
+      "at": "2026-11-29T06:00:00.000Z",
+      "tokenPriceUsd": 0.23673480265397753,
+      "btcPriceUsd": 59535.191313268646,
+      "btcAt": "2026-11-29T06:00:00.000Z"
+    },
+    "settle": {
+      "at": "2026-12-06T05:57:18.404Z",
+      "tokenPriceUsd": 0.193344,
+      "btcPriceUsd": 43955
+    },
+    "returns": {
+      "tokenPct": -18.3289,
+      "btcPct": -26.1697,
+      "relativePp": 7.8409
+    },
+    "result": "YES_WINS",
+    "source": "CoinGecko public API (api.coingecko.com) market_chart + markets, fetched live at settle time",
+    "note": "Demo settlement: entry prices are CoinGecko historical prices from 7 days before settlement. No funds moved."
+  },
+  "verifiedMemoInLogs": true,
+  "devnetSolSource": "Alchemy devnet RPC requestAirdrop (provider faucet, programmatic method directed by faucet.solana.com for AI agents); airdrop tx 8AGv47cnZkNX6j72grKbYNW8jT8wEiL79yATdJWLa5kkrndRTAJLJvS5gfjcR3CtAzTPbudX62vrWzvqjoNefLB",
+  "anchoredAt": "2026-12-06T08:21:11.308Z"
+}

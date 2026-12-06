@@ -1,0 +1,9 @@
+# Secrets and local state — never publish
+*.key
+*.pem
+.env
+devnet-wallet.json
+*-wallet.json
+node_modules/
+.tmp/
+out/

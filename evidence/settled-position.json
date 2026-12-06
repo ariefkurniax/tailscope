@@ -1,0 +1,33 @@
+{
+  "position": {
+    "app": "TailScope",
+    "kind": "paper-prediction-settled-demo",
+    "question": "Will JUP beat BTC in 7 days?",
+    "pick": "YES",
+    "token": {
+      "id": "jupiter-exchange-solana",
+      "symbol": "JUP"
+    },
+    "entry": {
+      "at": "2026-11-29T06:00:00.000Z",
+      "tokenPriceUsd": 0.23673480265397753,
+      "btcPriceUsd": 59535.191313268646,
+      "btcAt": "2026-11-29T06:00:00.000Z"
+    },
+    "settle": {
+      "at": "2026-12-06T05:57:18.404Z",
+      "tokenPriceUsd": 0.193344,
+      "btcPriceUsd": 43955
+    },
+    "returns": {
+      "tokenPct": -18.3289,
+      "btcPct": -26.1697,
+      "relativePp": 7.8409
+    },
+    "result": "YES_WINS",
+    "source": "CoinGecko public API (api.coingecko.com) market_chart + markets, fetched live at settle time",
+    "note": "Demo settlement: entry prices are CoinGecko historical prices from 7 days before settlement. No funds moved."
+  },
+  "sha256": "861a9d9b3caacc6e2311bdf9036e2dbf9c9fb2ada6ff61e29ad0e29f691c9fa7",
+  "canonicalJson": "{\"app\":\"TailScope\",\"kind\":\"paper-prediction-settled-demo\",\"question\":\"Will JUP beat BTC in 7 days?\",\"pick\":\"YES\",\"token\":{\"id\":\"jupiter-exchange-solana\",\"symbol\":\"JUP\"},\"entry\":{\"at\":\"2026-11-29T06:00:00.000Z\",\"tokenPriceUsd\":0.23673480265397753,\"btcPriceUsd\":59535.191313268646,\"btcAt\":\"2026-11-29T06:00:00.000Z\"},\"settle\":{\"at\":\"2026-12-06T05:57:18.404Z\",\"tokenPriceUsd\":0.193344,\"btcPriceUsd\":43955},\"returns\":{\"tokenPct\":-18.3289,\"btcPct\":-26.1697,\"relativePp\":7.8409},\"result\":\"YES_WINS\",\"source\":\"CoinGecko public API (api.coingecko.com) market_chart + markets, fetched live at settle time\",\"note\":\"Demo settlement: entry prices are CoinGecko historical prices from 7 days before settlement. No funds moved.\"}"
+}
