@@ -1,7 +1,7 @@
 # TailScope — Solana Long-Tail Radar
 
 Entry for **Long Tail: a CoinGecko API Hackathon on Solana** (CoinGecko API × Superteam)
-- Track: Analytics, data and media (also fits Trading & financial markets)
+- Track: Trading & financial markets
 - Submissions close 16 Dec 2026 21:30 UTC (17 Dec 2026 04:30 WIB) · Winners announced 19 Dec 2026
 - Prize pool: $125,682 total across 5 tracks (per track: 1st $3,000 USDC + one-year Lite API plan, 2nd $2,000 + Lite, 3rd $1,250 + Lite, 4th–5th Analyst plan) — judged competition, no win guaranteed
 - Official listing: https://superteam.fun/earn/hackathon/long-tail/
@@ -33,7 +33,7 @@ The memo contains the position hash; recomputing SHA-256 over the published posi
 
 ## Demo video
 
-A <3-minute demo video (screen recording + Indonesian voiceover) walks through: the long-tail risk problem → live CoinGecko refresh and the transparent risk score → watchlist + paper position → settlement and the devnet verifiable record → closing. The video file accompanies the submission package.
+A 88-second demo video (screen recording + English voiceover and subtitles) walks through: the long-tail risk problem → live CoinGecko refresh and the transparent risk score → watchlist + paper position → settlement and the devnet verifiable record → closing. Watch it here: https://ariefkurniax.github.io/tailscope/demo.mp4 (also in this repo as `demo.mp4`).
 
 ## How it uses the CoinGecko API
 
