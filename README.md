@@ -87,3 +87,11 @@ MIT — see `LICENSE`.
 ## Data credit
 
 Market data by CoinGecko (api.coingecko.com / pro-api.coingecko.com).
+
+## Screenshots (v2, live demo 8 Dec 2026)
+
+![Risk score grid](screenshots/v2-grid.png)
+
+![JTO detail: score blocks + 30d sparkline](screenshots/v2-jto-detail.png)
+
+![Fresh Solana pools with trap flags](screenshots/v2-pools.png)
