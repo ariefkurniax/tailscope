@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TailScope — Solana Long-Tail Radar</title>
+<title>TailScope v2 — Solana Long-Tail Radar</title>
 <style>
   :root{--bg:#0b0f1a;--card:#141b2d;--line:#24304d;--text:#e8edf7;--muted:#93a1bd;--acc:#7c5cff;--grn:#2ecc8f;--red:#ff5c7a;--amb:#ffb84d}
   *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
@@ -14,7 +14,7 @@
   button.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
   .pill{border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;color:var(--muted)}
   main{max-width:1100px;margin:auto;padding:0 16px 40px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
   .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
   .sym{font-weight:800;font-size:17px} .name{color:var(--muted);font-size:12px}
@@ -23,36 +23,50 @@
   .meta{font-size:12px;color:var(--muted);line-height:1.7}
   .score{height:8px;background:#0b0f1a;border-radius:99px;overflow:hidden;margin:8px 0}
   .score>i{display:block;height:100%;background:linear-gradient(90deg,var(--amb),var(--grn))}
+  .parts{font-size:11px;color:var(--muted);line-height:1.8}
+  .parts b{color:var(--text)}
   .tag{font-size:11px;border-radius:6px;padding:2px 6px;background:#1e2a47}
+  .tag.warn{background:#3a2b12;color:#ffd9a0}
   section{margin-top:22px} h2{font-size:18px}
   input,select{background:#0b0f1a;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px}
   .note{font-size:12px;color:var(--muted);line-height:1.6}
   .pos{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;font-size:13px}
-  .sample-banner{background:#3a2b12;border:1px solid var(--amb);color:#ffd9a0;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.6;margin:0 0 14px}
+  .banner{background:#12283a;border:1px solid #2b6cb0;color:#bfe3ff;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.6;margin:0 0 14px}
+  .banner.sample{background:#3a2b12;border-color:var(--amb);color:#ffd9a0}
   .proof{background:var(--card);border:1px solid var(--grn);border-radius:12px;padding:14px;font-size:13px;line-height:1.8}
   .proof a{color:var(--grn);word-break:break-all}
   code{word-break:break-all;color:var(--text)}
+  svg.spark{display:block;margin:6px 0}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;color:var(--muted)}
+  td:first-child{color:var(--text)}
 </style>
 </head>
 <body>
 <header>
-  <h1>TailScope — Solana Long-Tail Radar</h1>
-  <p class="sub">Find Solana long-tail tokens worth watching: live CoinGecko market data, a transparent risk score, and paper prediction positions settled against BTC. Built for the CoinGecko × Superteam Long Tail hackathon (Analytics track). Data by CoinGecko.</p>
+  <h1>TailScope v2 — Solana Long-Tail Radar</h1>
+  <p class="sub">Solana long-tail tokens screened with a transparent risk score. <b>v2</b> adds CoinGecko Analyst depth: 30-day realized volatility &amp; drawdown, Solana DEX liquidity depth (Raydium/Orca), FDV dilution risk, and 7d/30d trend context — served from a key-free snapshot so this public demo never ships an API key. Built for the CoinGecko × Superteam Long Tail hackathon (Trading &amp; financial markets track). Data by CoinGecko.</p>
   <div class="bar">
-    <button id="refresh">Refresh live data</button>
+    <button id="refresh">Refresh live prices (public API)</button>
     <button id="wallet" class="ghost">Connect Solana wallet (devnet, read-only)</button>
-    <span class="pill" id="status">Sample data — press Refresh for live CoinGecko data</span>
+    <span class="pill" id="status">Loading…</span>
     <span class="pill" id="wstatus">Wallet: not connected</span>
   </div>
 </header>
 <main>
-  <div class="sample-banner" id="sampleBanner"><b>SAMPLE DATA</b> — the prices below are built-in sample data, not live prices. Press <b>Refresh live data</b> to load live CoinGecko market data. If the live fetch fails or is rate-limited, this banner stays visible so sample data is never mistaken for live data.</div>
+  <div class="banner" id="dataBanner">Loading TailScope data…</div>
   <div class="bar">
     <input id="q" placeholder="Search token…" style="flex:1;min-width:160px">
-    <select id="sort"><option value="score">Sort: Risk score</option><option value="change">Sort: 24h change</option><option value="cap">Sort: Market cap</option></select>
-    <select id="filter"><option value="all">All tokens</option><option value="watch">Watchlist only</option><option value="safe">Score ≥ 60</option></select>
+    <select id="sort"><option value="score">Sort: Risk score v2</option><option value="change">Sort: 24h change</option><option value="cap">Sort: Market cap</option><option value="depth">Sort: DEX depth</option></select>
+    <select id="filter"><option value="all">All tokens</option><option value="watch">Watchlist only</option><option value="safe">Score ≥ 60</option><option value="deep">Has DEX depth</option></select>
   </div>
   <div class="grid" id="grid"></div>
+
+  <section>
+    <h2>Fresh Solana pools (discovery)</h2>
+    <p class="note">Trending Solana pools from CoinGecko on-chain data in the Analyst snapshot. Fresh pools are where long-tail risk concentrates — thin reserves plus a big 24h move is the classic trap. Screening aid only, not financial advice.</p>
+    <div id="pools"><p class="note">Available in the Analyst snapshot view.</p></div>
+  </section>
 
   <section>
     <h2>Paper prediction — “Beat BTC in 7 days?”</h2>
@@ -66,8 +80,13 @@
   </section>
 
   <section>
-    <h2>How the risk score works</h2>
-    <p class="note">Score 0–100 from public market data only: liquidity (24h volume ÷ market cap), size (market cap tier), momentum stability (|24h change| penalty), and distance from all-time high. It is a screening aid, not financial advice. Every input is shown on the card so anyone can audit the math.</p>
+    <h2>How the v2 risk score works (0–100, higher = lower risk)</h2>
+    <p class="note">Four auditable blocks of 25. Every input is printed on the card.</p>
+    <p class="note"><b>Liquidity (25)</b> = volume strength min(15, (24h volume ÷ market cap) × 150) + Solana DEX depth tier from Raydium/Orca tickers (cost to move price ±2%: ≥$500k → 10, ≥$100k → 8, ≥$25k → 6, ≥$5k → 4, &gt;$0 → 2, none → 0). One documented exception: SOL is the quote asset on Solana DEXs, so Raydium/Orca list no SOL-base tickers — for assets above $1B market cap with zero DEX markets, depth counts as 8 (not-applicable), not 0. Without DEX data at all it falls back to min(25, ratio × 250) and the card says so.</p>
+    <p class="note"><b>Volatility (25)</b> = clamp(25 − annualized 30d realized volatility ÷ 10 − 30d max drawdown ÷ 12, 0, 25), from 30 days of daily closes (Analyst <code>market_chart</code>).</p>
+    <p class="note"><b>Size &amp; dilution (25)</b> = market-cap tier (&gt;$1B → 15, &gt;$200M → 11, &gt;$50M → 7, else 3) + FDV dilution (FDV ÷ market cap ≤1.2 → 10, ≤2 → 7, ≤4 → 4, else 1; missing FDV → 5, labelled).</p>
+    <p class="note"><b>Trend (25)</b> = clamp(18 + 30d change ÷ 4, 0, 18) + clamp(7 + ATH change ÷ 15, 0, 7).</p>
+    <p class="note">Bands: ≥60 lower risk · 40–59 medium · &lt;40 high. The score is a screening aid, <b>not financial advice</b>. v1 scored only a 24h snapshot (liquidity ratio, size, 24h stability, ATH distance); v2 keeps the same 0–100 bands but measures what actually hurts long-tail holders: thin DEX exits, violent 30d swings, and unlock dilution.</p>
   </section>
 
   <section>
@@ -86,45 +105,81 @@
 const SAMPLE=[
  {id:"solana",symbol:"SOL",name:"Solana",current_price:72.52,market_cap:4.1e10,total_volume:2.8e9,price_change_percentage_24h:0.4,ath_change_percentage:-72},
  {id:"jupiter-exchange-solana",symbol:"JUP",name:"Jupiter",current_price:0.21,market_cap:7.2e8,total_volume:4.5e7,price_change_percentage_24h:2.1,ath_change_percentage:-88},
- {id:"pyth-network",symbol:"PYTH",name:"Pyth Network",current_price:0.06,market_cap:3.4e8,total_volume:2.1e7,price_change_percentage_24h:-1.3,ath_change_percentage:-94},
- {id:"helium",symbol:"HNT",name:"Helium",current_price:1.9,market_cap:3.6e8,total_volume:1.4e7,price_change_percentage_24h:3.8,ath_change_percentage:-96},
- {id:"render-token",symbol:"RENDER",name:"Render",current_price:1.7,market_cap:8.8e8,total_volume:6.2e7,price_change_percentage_24h:-2.6,ath_change_percentage:-87},
- {id:"bonk",symbol:"BONK",name:"Bonk",current_price:0.000009,market_cap:7.4e8,total_volume:9.5e7,price_change_percentage_24h:5.2,ath_change_percentage:-86},
- {id:"jito-governance-token",symbol:"JTO",name:"Jito",current_price:0.55,market_cap:1.9e8,total_volume:1.8e7,price_change_percentage_24h:1.1,ath_change_percentage:-92},
- {id:"kamino",symbol:"KMNO",name:"Kamino",current_price:0.045,market_cap:1.6e8,total_volume:6.5e6,price_change_percentage_24h:-0.8,ath_change_percentage:-89},
- {id:"raydium",symbol:"RAY",name:"Raydium",current_price:0.85,market_cap:2.4e8,total_volume:2.6e7,price_change_percentage_24h:4.4,ath_change_percentage:-94},
- {id:"orca",symbol:"ORCA",name:"Orca",current_price:0.9,market_cap:5.1e7,total_volume:3.1e6,price_change_percentage_24h:-3.9,ath_change_percentage:-97},
- {id:"drift-protocol",symbol:"DRIFT",name:"Drift",current_price:0.12,market_cap:6.8e7,total_volume:5.4e6,price_change_percentage_24h:6.7,ath_change_percentage:-95},
- {id:"tensor",symbol:"TNSR",name:"Tensor",current_price:0.08,market_cap:4.2e7,total_volume:2.2e6,price_change_percentage_24h:-5.1,ath_change_percentage:-96}
+ {id:"bonk",symbol:"BONK",name:"Bonk",current_price:0.000009,market_cap:7.4e8,total_volume:9.5e7,price_change_percentage_24h:5.2,ath_change_percentage:-86}
 ];
-let DATA=SAMPLE.slice(); let BTC=97000;
+let DATA=SAMPLE.slice(); let BTC=97000; let MODE="sample"; let SNAPSHOT_AT=null; let POOLS=[];
 const watch=new Set(JSON.parse(localStorage.getItem("ts_watch")||"[]"));
 let positions=JSON.parse(localStorage.getItem("ts_pos")||"[]");
-function score(t){
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function depthTier(d){ return d>=500000?10:d>=100000?8:d>=25000?6:d>=5000?4:d>0?2:0; }
+function scoreV2(t){
+  const ratio=(t.total_volume||0)/Math.max(t.market_cap||1,1);
+  const dex=t.dex_solana; const hasDex=dex&&typeof dex.depth2pct_usd==="number";
+  // SOL is the quote asset on Solana DEXs, so Raydium/Orca list no SOL-base
+  // tickers; "no DEX markets" for a >$1B asset means not-applicable, not illiquid.
+  const depthPts=hasDex?(dex.markets===0&&t.market_cap>1e9?8:depthTier(dex.depth2pct_usd)):0;
+  const liq=hasDex?Math.min(15,ratio*150)+depthPts:Math.min(25,ratio*250);
+  const h=t.history_30d||{};
+  const vol=(h.realized_vol_ann_pct!=null&&h.max_drawdown_30d_pct!=null)
+    ?clamp(25-h.realized_vol_ann_pct/10-h.max_drawdown_30d_pct/12,0,25)
+    :clamp(20-Math.abs(t.price_change_percentage_24h||0)*1.6,0,20)+2.5; // v1-style fallback, labelled on card
+  const size=t.market_cap>1e9?15:t.market_cap>2e8?11:t.market_cap>5e7?7:3;
+  const fdvRatio=(t.fully_diluted_valuation&&t.market_cap)?t.fully_diluted_valuation/t.market_cap:null;
+  const dil=fdvRatio==null?5:fdvRatio<=1.2?10:fdvRatio<=2?7:fdvRatio<=4?4:1;
+  const chg30=t.price_change_percentage_30d!=null?t.price_change_percentage_30d:(t.price_change_percentage_24h||0);
+  const trend=clamp(18+chg30/4,0,18)+clamp(7+(t.ath_change_percentage||-90)/15,0,7);
+  const total=Math.round(clamp(liq+vol+size+dil+trend,0,100));
+  return {total,liq:Math.round(liq*10)/10,vol:Math.round(vol*10)/10,sizeDil:size+dil,trend:Math.round(trend*10)/10,fdvRatio,hasDex,hasHist:h.realized_vol_ann_pct!=null};
+}
+function scoreV1(t){
   const liq=Math.min(35,(t.total_volume/Math.max(t.market_cap,1))*350);
   const size=t.market_cap>1e9?25:t.market_cap>2e8?18:t.market_cap>5e7?11:5;
   const stab=Math.max(0,20-Math.abs(t.price_change_percentage_24h||0)*1.6);
   const ath=Math.max(0,20+((t.ath_change_percentage||-90)/5));
   return Math.round(Math.min(100,liq+size+stab+ath));
 }
-function fmt(n){ if(n>=1e9)return "$"+(n/1e9).toFixed(2)+"B"; if(n>=1e6)return "$"+(n/1e6).toFixed(1)+"M"; return "$"+Math.round(n).toLocaleString(); }
-function price(p){ return p>=1?"$"+p.toLocaleString(undefined,{maximumFractionDigits:2}):"$"+p.toPrecision(3); }
+function fmt(n){ if(n==null)return "—"; if(n>=1e9)return "$"+(n/1e9).toFixed(2)+"B"; if(n>=1e6)return "$"+(n/1e6).toFixed(1)+"M"; if(n>=1e3)return "$"+(n/1e3).toFixed(1)+"K"; return "$"+Math.round(n).toLocaleString(); }
+function price(p){ return p>=1?"$"+p.toLocaleString(undefined,{maximumFractionDigits:2}):"$"+Number(p).toPrecision(3); }
+function spark(closes){
+  if(!closes||closes.length<3)return "";
+  const vals=closes.map(c=>c.close); const mn=Math.min(...vals),mx=Math.max(...vals),rg=(mx-mn)||1;
+  const pts=vals.map((v,i)=>`${(i/(vals.length-1)*220).toFixed(1)},${(34-((v-mn)/rg)*30).toFixed(1)}`).join(" ");
+  const up=vals[vals.length-1]>=vals[0];
+  return `<svg class="spark" width="220" height="38" viewBox="0 0 220 38"><polyline fill="none" stroke="${up?"#2ecc8f":"#ff5c7a"}" stroke-width="2" points="${pts}"/></svg><div class="meta">30d price path (daily closes, Analyst)</div>`;
+}
 function render(){
   const q=document.getElementById("q").value.toLowerCase(), s=document.getElementById("sort").value, f=document.getElementById("filter").value;
-  let list=DATA.map(t=>({...t,sc:score(t)})).filter(t=>(t.name+" "+t.symbol).toLowerCase().includes(q));
+  let list=DATA.map(t=>({...t,v2:scoreV2(t),v1:scoreV1(t)})).filter(t=>(t.name+" "+t.symbol).toLowerCase().includes(q));
   if(f==="watch")list=list.filter(t=>watch.has(t.id));
-  if(f==="safe")list=list.filter(t=>t.sc>=60);
-  list.sort((a,b)=> s==="change"?(b.price_change_percentage_24h-a.price_change_percentage_24h): s==="cap"?(b.market_cap-a.market_cap):(b.sc-a.sc));
-  document.getElementById("grid").innerHTML=list.map(t=>`
-   <div class="card">
-     <div class="row"><div><span class="sym">${t.symbol.toUpperCase()}</span> <span class="tag">${t.sc>=60?"Lower risk":t.sc>=40?"Medium risk":"High risk"}</span><div class="name">${t.name}</div></div>
+  if(f==="safe")list=list.filter(t=>t.v2.total>=60);
+  if(f==="deep")list=list.filter(t=>t.dex_solana&&t.dex_solana.depth2pct_usd>0);
+  list.sort((a,b)=> s==="change"?(b.price_change_percentage_24h-a.price_change_percentage_24h): s==="cap"?(b.market_cap-a.market_cap): s==="depth"?((b.dex_solana?.depth2pct_usd||0)-(a.dex_solana?.depth2pct_usd||0)):(b.v2.total-a.v2.total));
+  document.getElementById("grid").innerHTML=list.map(t=>{
+    const h=t.history_30d||{}, dex=t.dex_solana||{};
+    const dilTag=t.v2.fdvRatio!=null&&t.v2.fdvRatio>2?`<span class="tag warn">Dilution ${t.v2.fdvRatio.toFixed(1)}× FDV</span>`:"";
+    const dexTag=t.v2.hasDex?(dex.depth2pct_usd>0?`<span class="tag">DEX depth ${fmt(dex.depth2pct_usd)}</span>`:(dex.markets===0&&t.market_cap>1e9?`<span class="tag">DEX depth n/a (quote asset)</span>`:`<span class="tag warn">No Raydium/Orca depth</span>`)):"";
+    return `<div class="card">
+     <div class="row"><div><span class="sym">${t.symbol.toUpperCase()}</span> <span class="tag">${t.v2.total>=60?"Lower risk":t.v2.total>=40?"Medium risk":"High risk"}</span> ${dilTag} ${dexTag}<div class="name">${t.name}</div></div>
      <button class="ghost" onclick="toggleWatch('${t.id}')">${watch.has(t.id)?"★ Watching":"☆ Watch"}</button></div>
      <div class="price">${price(t.current_price)} <span class="${t.price_change_percentage_24h>=0?"up":"dn"}" style="font-size:14px">${t.price_change_percentage_24h>=0?"+":""}${(t.price_change_percentage_24h||0).toFixed(1)}% 24h</span></div>
-     <div class="meta">Market cap ${fmt(t.market_cap)} · Volume 24h ${fmt(t.total_volume)}<br>From ATH ${(t.ath_change_percentage||0).toFixed(0)}% · Liquidity ratio ${((t.total_volume/t.market_cap)*100).toFixed(1)}%</div>
-     <div class="meta">Risk score <b>${t.sc}/100</b></div><div class="score"><i style="width:${t.sc}%"></i></div>
-   </div>`).join("")||'<p class="note">No tokens match.</p>';
+     ${spark(h.daily_closes)}
+     <div class="meta">Market cap ${fmt(t.market_cap)} · Volume 24h ${fmt(t.total_volume)} · From ATH ${(t.ath_change_percentage||0).toFixed(0)}%<br>
+     ${t.price_change_percentage_7d!=null?`7d ${t.price_change_percentage_7d>=0?"+":""}${t.price_change_percentage_7d.toFixed(1)}% · 30d ${t.price_change_percentage_30d>=0?"+":""}${t.price_change_percentage_30d.toFixed(1)}%<br>`:""}
+     ${t.v2.hasHist?`30d vol ${h.realized_vol_ann_pct.toFixed(0)}% ann. · Max drawdown ${h.max_drawdown_30d_pct.toFixed(1)}% · Volume trend ${h.volume_trend_7d_vs_30d!=null?h.volume_trend_7d_vs_30d.toFixed(2)+"×":"—"}<br>`:""}
+     ${t.v2.hasDex?`Solana DEX: ${dex.markets} Raydium/Orca markets · ±2% depth ${fmt(dex.depth2pct_usd)}${dex.best_spread_pct!=null?` · best spread ${dex.best_spread_pct.toFixed(2)}%`:""}<br>`:""}
+     ${t.v2.fdvRatio!=null?`FDV ${fmt(t.fully_diluted_valuation)} (${t.v2.fdvRatio.toFixed(2)}× market cap)`:"FDV not reported"}</div>
+     <div class="meta">Risk score v2 <b>${t.v2.total}/100</b> <span class="note">(v1 score on same data: ${t.v1})</span></div><div class="score"><i style="width:${t.v2.total}%"></i></div>
+     <div class="parts">Liquidity <b>${t.v2.liq}/25</b> · Volatility <b>${t.v2.vol}/25</b> · Size &amp; dilution <b>${t.v2.sizeDil}/25</b> · Trend <b>${t.v2.trend}/25</b>${t.v2.hasHist?"":" · <span class='tag warn'>volatility estimated from 24h (no Analyst history)</span>"}</div>
+   </div>`;}).join("")||'<p class="note">No tokens match.</p>';
   document.getElementById("ptok").innerHTML=DATA.map(t=>`<option value="${t.id}">${t.symbol.toUpperCase()} — ${t.name}</option>`).join("");
-  renderPos();
+  renderPools(); renderPos();
+}
+function renderPools(){
+  const el=document.getElementById("pools");
+  if(!POOLS.length){ el.innerHTML='<p class="note">Fresh-pool discovery appears when the Analyst snapshot is loaded.</p>'; return; }
+  el.innerHTML=`<table><tr><th>Pool</th><th>Reserve</th><th>Volume 24h</th><th>24h</th><th>Read</th></tr>${POOLS.map(p=>{
+    const thin=p.reserve_usd!=null&&p.reserve_usd<50000; const hot=p.price_change_24h_pct!=null&&Math.abs(p.price_change_24h_pct)>30;
+    return `<tr><td>${p.name||"—"}</td><td>${fmt(p.reserve_usd)}</td><td>${fmt(p.volume_24h_usd)}</td><td>${p.price_change_24h_pct!=null?(p.price_change_24h_pct>=0?"+":"")+p.price_change_24h_pct.toFixed(1)+"%":"—"}</td><td>${thin&&hot?"Thin + hot — high trap risk":thin?"Thin reserve":"—"}</td></tr>`;}).join("")}</table>`;
 }
 function toggleWatch(id){ watch.has(id)?watch.delete(id):watch.add(id); localStorage.setItem("ts_watch",JSON.stringify([...watch])); render(); }
 function renderPos(){
@@ -142,15 +197,32 @@ function addPos(yes){ const id=document.getElementById("ptok").value; const t=DA
 document.getElementById("pup").onclick=()=>addPos(true);
 document.getElementById("pdown").onclick=()=>addPos(false);
 ["q","sort","filter"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+function setBanner(){
+  const b=document.getElementById("dataBanner"), st=document.getElementById("status");
+  if(MODE==="analyst"){ b.className="banner"; b.innerHTML=`<b>ANALYST SNAPSHOT</b> — risk inputs from CoinGecko Analyst endpoints (30d history, OHLC, Raydium/Orca DEX depth, on-chain pools), generated ${new Date(SNAPSHOT_AT).toLocaleString()}. The API key stays server-side; this page ships no key. Press <b>Refresh live prices</b> to overlay current public prices.`; st.textContent="Analyst snapshot · "+new Date(SNAPSHOT_AT).toLocaleTimeString(); }
+  else if(MODE==="live"){ b.className="banner"; b.innerHTML=`<b>LIVE PUBLIC PRICES</b> — current CoinGecko public prices overlaid. Analyst-only inputs (30d volatility, DEX depth) show only when the snapshot is loaded; cards label any fallback.`; st.textContent="Live CoinGecko data · "+new Date().toLocaleTimeString(); }
+  else { b.className="banner sample"; b.innerHTML=`<b>SAMPLE DATA</b> — built-in sample prices, not live. Serve this folder over HTTP so the Analyst snapshot can load, or press <b>Refresh live prices</b>. Sample data is never presented as live.`; st.textContent="Sample data"; }
+}
+async function loadSnapshot(){
+  try{
+    const r=await fetch("data/analyst-snapshot.json"); if(!r.ok)throw new Error("HTTP "+r.status);
+    const j=await r.json(); DATA=j.tokens; POOLS=j.fresh_solana_pools||[]; if(j.btc)BTC=j.btc.current_price;
+    SNAPSHOT_AT=j.generated_at; MODE="analyst";
+  }catch(e){ MODE="sample"; }
+  setBanner(); render();
+}
 document.getElementById("refresh").onclick=async()=>{
   const st=document.getElementById("status"); st.textContent="Loading live CoinGecko data…";
   try{
-    const ids=SAMPLE.map(t=>t.id).join(",");
-    const r=await fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids="+ids+",bitcoin&order=market_cap_desc&per_page=50&page=1");
+    const ids=[...new Set([...DATA.map(t=>t.id),"bitcoin"])].join(",");
+    const r=await fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids="+ids+"&order=market_cap_desc&per_page=50&page=1&price_change_percentage=24h,7d,30d");
     if(!r.ok) throw new Error("HTTP "+r.status);
     const j=await r.json(); const b=j.find(x=>x.id==="bitcoin"); if(b)BTC=b.current_price;
-    DATA=j.filter(x=>x.id!=="bitcoin"); st.textContent="Live CoinGecko data · "+new Date().toLocaleTimeString(); document.getElementById("sampleBanner").style.display="none"; render();
-  }catch(e){ st.textContent="Live fetch failed ("+e.message+") — showing sample data. Add a CoinGecko API key for higher limits."; document.getElementById("sampleBanner").style.display="block"; }
+    const live=Object.fromEntries(j.map(x=>[x.id,x]));
+    DATA=DATA.map(t=>{ const l=live[t.id]; return l?{...t,current_price:l.current_price,market_cap:l.market_cap,total_volume:l.total_volume,fully_diluted_valuation:l.fully_diluted_valuation??t.fully_diluted_valuation,price_change_percentage_24h:l.price_change_percentage_24h,price_change_percentage_7d:l.price_change_percentage_7d_in_currency??t.price_change_percentage_7d,price_change_percentage_30d:l.price_change_percentage_30d_in_currency??t.price_change_percentage_30d,ath_change_percentage:l.ath_change_percentage}:t; });
+    if(MODE==="sample"){ DATA=j.filter(x=>x.id!=="bitcoin").map(x=>({id:x.id,symbol:(x.symbol||"").toUpperCase(),name:x.name,current_price:x.current_price,market_cap:x.market_cap,total_volume:x.total_volume,fully_diluted_valuation:x.fully_diluted_valuation??null,price_change_percentage_24h:x.price_change_percentage_24h,price_change_percentage_7d:x.price_change_percentage_7d_in_currency??null,price_change_percentage_30d:x.price_change_percentage_30d_in_currency??null,ath_change_percentage:x.ath_change_percentage})); }
+    MODE="live"; setBanner(); render();
+  }catch(e){ st.textContent="Live fetch failed ("+e.message+") — keeping current view."; }
 };
 document.getElementById("wallet").onclick=async()=>{
   const w=document.getElementById("wstatus");
@@ -159,7 +231,7 @@ document.getElementById("wallet").onclick=async()=>{
   try{ const r=await p.connect({onlyIfTrusted:false}); w.textContent="Wallet: "+r.publicKey.toString().slice(0,4)+"…"+r.publicKey.toString().slice(-4)+" (read-only)"; }
   catch(e){ w.textContent="Wallet: connection declined"; }
 };
-render();
+loadSnapshot();
 </script>
 </body>
 </html>
