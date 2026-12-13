@@ -50,6 +50,14 @@ COINGECKO_PRO_API_KEY=... node scripts/test-v2.mjs
 
 No build step, no funds moved. **Refresh live prices** overlays current public CoinGecko prices on top of the snapshot inputs.
 
+## Execution — how to run and verify
+
+- **Live demo (no key needed):** https://ariefkurniax.github.io/tailscope/ — loads a bundled, key-free Analyst snapshot of derived metrics (refreshed 14 Dec 2026). The snapshot date is shown in the app; if live data cannot load, sample data is clearly labelled with a banner, and "Refresh live prices" overlays current public CoinGecko prices.
+- **Run locally:** serve the folder with any static host (e.g. `python3 -m http.server`) and open `index.html`. No build step, no funds, no API key in the client.
+- **Refresh the snapshot with your own key:** run `node scripts/analyst-snapshot.mjs` with your own CoinGecko Analyst key in the environment (see `.env.example`). The key is used only by the build script on your machine and is never shipped to the browser. Never commit a real key — a leaked hackathon key means disqualification.
+- **Verify the score:** every score input (30d volatility, max drawdown, ±2% DEX depth, FDV dilution, 7d/30d trend) is printed on each token card and the full formula is shown in the app, so any score can be recomputed by hand. `node scripts/test-v2.mjs` checks score ranges and scans for key leakage.
+- **Verify the on-chain record:** recompute SHA-256 over the published settled-position JSON and compare it with the memo in the Solana devnet transaction linked under "How Solana is used".
+
 ## How Solana is used
 
 - **Solana-native risk inputs**: Raydium/Orca DEX depth and on-chain trending Solana pools are first-class score/discovery inputs, not decoration.

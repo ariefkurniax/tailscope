@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T07:28:10.769Z",
+ "generated_at": "2026-12-13T18:57:20.367Z",
  "source": "CoinGecko Analyst plan (pro-api.coingecko.com) via Bee-side snapshot; no API key in this file",
  "endpoints_used": [
   "GET /coins/markets?price_change_percentage=24h,7d,30d",
@@ -9,47 +9,27 @@
   "GET /onchain/networks/solana/trending_pools"
  ],
  "btc": {
-  "current_price": 47339,
-  "price_change_percentage_7d": -21.2238,
-  "price_change_percentage_30d": -37.177
+  "current_price": 48014,
+  "price_change_percentage_7d": 2.6276,
+  "price_change_percentage_30d": -30.2185
  },
  "tokens": [
   {
    "id": "solana",
    "symbol": "SOL",
    "name": "Solana",
-   "current_price": 59.17,
-   "market_cap": 35125702189,
-   "fully_diluted_valuation": 37792355289,
-   "total_volume": 3609630807,
-   "price_change_percentage_24h": -4.48192,
-   "price_change_percentage_7d": -18.3201,
-   "price_change_percentage_30d": -32.7504,
-   "ath_change_percentage": -79.82642,
-   "high_24h": 62.92,
-   "low_24h": 58.72,
+   "current_price": 57.79,
+   "market_cap": 34347039037,
+   "fully_diluted_valuation": 36940009881,
+   "total_volume": 1626448878,
+   "price_change_percentage_24h": 0.5794,
+   "price_change_percentage_7d": -7.3599,
+   "price_change_percentage_30d": -27.344,
+   "ath_change_percentage": -80.29737,
+   "high_24h": 58.47,
+   "low_24h": 56.92,
    "history_30d": {
     "daily_closes": [
-     {
-      "date": "2026-11-08",
-      "close": 86.23410861256761
-     },
-     {
-      "date": "2026-11-09",
-      "close": 86.73509160216844
-     },
-     {
-      "date": "2026-11-10",
-      "close": 82.83535307076296
-     },
-     {
-      "date": "2026-11-11",
-      "close": 83.36063149890985
-     },
-     {
-      "date": "2026-11-12",
-      "close": 81.38916760748747
-     },
      {
       "date": "2026-11-13",
       "close": 77.6845270136994
@@ -152,12 +132,32 @@
      },
      {
       "date": "2026-12-08",
-      "close": 59.20813992913494
+      "close": 59.99415815542208
+     },
+     {
+      "date": "2026-12-09",
+      "close": 62.217124542155524
+     },
+     {
+      "date": "2026-12-10",
+      "close": 58.16545691249246
+     },
+     {
+      "date": "2026-12-11",
+      "close": 57.13723903951031
+     },
+     {
+      "date": "2026-12-12",
+      "close": 57.63581404523269
+     },
+     {
+      "date": "2026-12-13",
+      "close": 57.79971292251477
      }
     ],
-    "realized_vol_ann_pct": 96.78599393958484,
-    "max_drawdown_30d_pct": 35.22033563777133,
-    "volume_trend_7d_vs_30d": 1.988531256410659,
+    "realized_vol_ann_pct": 98.91104104121473,
+    "max_drawdown_30d_pct": 27.673240239658053,
+    "volume_trend_7d_vs_30d": 0.8834567508471444,
     "ohlc_candles_30d": 180
    },
    "dex_solana": {
@@ -171,38 +171,18 @@
    "id": "jupiter-exchange-solana",
    "symbol": "JUP",
    "name": "Jupiter",
-   "current_price": 0.199828,
-   "market_cap": 663209256,
-   "fully_diluted_valuation": 1370923327,
-   "total_volume": 37269757,
-   "price_change_percentage_24h": -5.70404,
-   "price_change_percentage_7d": -17.2515,
-   "price_change_percentage_30d": -16.0117,
-   "ath_change_percentage": -90.00866,
-   "high_24h": 0.214148,
-   "low_24h": 0.198979,
+   "current_price": 0.202121,
+   "market_cap": 670723055,
+   "fully_diluted_valuation": 1386455129,
+   "total_volume": 45355633,
+   "price_change_percentage_24h": 2.59062,
+   "price_change_percentage_7d": -7.5458,
+   "price_change_percentage_30d": -22.934,
+   "ath_change_percentage": -89.89399,
+   "high_24h": 0.210529,
+   "low_24h": 0.199062,
    "history_30d": {
     "daily_closes": [
-     {
-      "date": "2026-11-08",
-      "close": 0.23095722115272274
-     },
-     {
-      "date": "2026-11-09",
-      "close": 0.25425197812121464
-     },
-     {
-      "date": "2026-11-10",
-      "close": 0.24961311571485345
-     },
-     {
-      "date": "2026-11-11",
-      "close": 0.25419106430534355
-     },
-     {
-      "date": "2026-11-12",
-      "close": 0.2639719803090216
-     },
      {
       "date": "2026-11-13",
       "close": 0.2627885206873695
@@ -305,18 +285,38 @@
      },
      {
       "date": "2026-12-08",
-      "close": 0.19993475196495336
+      "close": 0.19931359577655117
+     },
+     {
+      "date": "2026-12-09",
+      "close": 0.2024683143836295
+     },
+     {
+      "date": "2026-12-10",
+      "close": 0.19373038343372415
+     },
+     {
+      "date": "2026-12-11",
+      "close": 0.19457650487199524
+     },
+     {
+      "date": "2026-12-12",
+      "close": 0.20166119546418385
+     },
+     {
+      "date": "2026-12-13",
+      "close": 0.20198801454577525
      }
     ],
-    "realized_vol_ann_pct": 121.5023712147205,
+    "realized_vol_ann_pct": 116.50339446513223,
     "max_drawdown_30d_pct": 28.968807193472756,
-    "volume_trend_7d_vs_30d": 0.9612192554499143,
+    "volume_trend_7d_vs_30d": 0.7125823108678829,
     "ohlc_candles_30d": 180
    },
    "dex_solana": {
-    "markets": 18,
-    "depth2pct_usd": 24285,
-    "best_spread_pct": 0.603835,
+    "markets": 17,
+    "depth2pct_usd": 21902,
+    "best_spread_pct": 0.604187,
     "venues": [
      "Orca"
     ]
@@ -326,38 +326,18 @@
    "id": "pyth-network",
    "symbol": "PYTH",
    "name": "Pyth Network",
-   "current_price": 0.04136356,
-   "market_cap": 325524348,
-   "fully_diluted_valuation": 413366469,
-   "total_volume": 11421902,
-   "price_change_percentage_24h": -0.85174,
-   "price_change_percentage_7d": -13.3703,
-   "price_change_percentage_30d": -34.1143,
-   "ath_change_percentage": -96.54257,
-   "high_24h": 0.04249462,
-   "low_24h": 0.04044903,
+   "current_price": 0.04155113,
+   "market_cap": 327511734,
+   "fully_diluted_valuation": 415890149,
+   "total_volume": 7964890,
+   "price_change_percentage_24h": 1.38968,
+   "price_change_percentage_7d": -3.1521,
+   "price_change_percentage_30d": -35.3365,
+   "ath_change_percentage": -96.52689,
+   "high_24h": 0.04232453,
+   "low_24h": 0.04078017,
    "history_30d": {
     "daily_closes": [
-     {
-      "date": "2026-11-08",
-      "close": 0.0600400638590075
-     },
-     {
-      "date": "2026-11-09",
-      "close": 0.06510860603227568
-     },
-     {
-      "date": "2026-11-10",
-      "close": 0.06515655684875538
-     },
-     {
-      "date": "2026-11-11",
-      "close": 0.06457408250115786
-     },
-     {
-      "date": "2026-11-12",
-      "close": 0.06667398434974499
-     },
      {
       "date": "2026-11-13",
       "close": 0.0638360814968131
@@ -460,18 +440,38 @@
      },
      {
       "date": "2026-12-08",
-      "close": 0.041361953844433974
+      "close": 0.04104276246708711
+     },
+     {
+      "date": "2026-12-09",
+      "close": 0.04191299456802079
+     },
+     {
+      "date": "2026-12-10",
+      "close": 0.041015069640899356
+     },
+     {
+      "date": "2026-12-11",
+      "close": 0.04176556436400761
+     },
+     {
+      "date": "2026-12-12",
+      "close": 0.04133183794377765
+     },
+     {
+      "date": "2026-12-13",
+      "close": 0.04159743858574822
      }
     ],
-    "realized_vol_ann_pct": 126.0555751484783,
-    "max_drawdown_30d_pct": 43.54814466407342,
-    "volume_trend_7d_vs_30d": 0.9987411138539752,
+    "realized_vol_ann_pct": 121.0395712029336,
+    "max_drawdown_30d_pct": 41.038515665007694,
+    "volume_trend_7d_vs_30d": 0.5474756348864885,
     "ohlc_candles_30d": 180
    },
    "dex_solana": {
     "markets": 14,
-    "depth2pct_usd": 3851,
-    "best_spread_pct": 0.612548,
+    "depth2pct_usd": 3569,
+    "best_spread_pct": 0.614139,
     "venues": [
      "Orca"
     ]
@@ -481,38 +481,18 @@
    "id": "helium",
    "symbol": "HNT",
    "name": "Helium",
-   "current_price": 0.183666,
-   "market_cap": 37993348,
-   "fully_diluted_valuation": 37993348,
-   "total_volume": 2430248,
-   "price_change_percentage_24h": -7.70786,
-   "price_change_percentage_7d": -13.4291,
-   "price_change_percentage_30d": -32.6364,
-   "ath_change_percentage": -99.66531,
-   "high_24h": 0.19951,
-   "low_24h": 0.181261,
+   "current_price": 0.183947,
+   "market_cap": 38215206,
+   "fully_diluted_valuation": 38215206,
+   "total_volume": 1060151,
+   "price_change_percentage_24h": -0.83324,
+   "price_change_percentage_7d": -2.9323,
+   "price_change_percentage_30d": -24.5655,
+   "ath_change_percentage": -99.6648,
+   "high_24h": 0.186308,
+   "low_24h": 0.180911,
    "history_30d": {
     "daily_closes": [
-     {
-      "date": "2026-11-08",
-      "close": 0.28447963478976196
-     },
-     {
-      "date": "2026-11-09",
-      "close": 0.26454753851345936
-     },
-     {
-      "date": "2026-11-10",
-      "close": 0.25192363540654106
-     },
-     {
-      "date": "2026-11-11",
-      "close": 0.24983255342560126
-     },
-     {
-      "date": "2026-11-12",
-      "close": 0.24975835229956567
-     },
      {
       "date": "2026-11-13",
       "close": 0.24068070203924571
@@ -615,18 +595,38 @@
      },
      {
       "date": "2026-12-08",
-      "close": 0.1836512985689376
+      "close": 0.18767043092622362
+     },
+     {
+      "date": "2026-12-09",
+      "close": 0.1843420419977311
+     },
+     {
+      "date": "2026-12-10",
+      "close": 0.18289426070198636
+     },
+     {
+      "date": "2026-12-11",
+      "close": 0.1841356167495487
+     },
+     {
+      "date": "2026-12-12",
+      "close": 0.18523378079071492
+     },
+     {
+      "date": "2026-12-13",
+      "close": 0.1839890615006278
      }
     ],
-    "realized_vol_ann_pct": 91.42541739548659,
-    "max_drawdown_30d_pct": 37.96334979667069,
-    "volume_trend_7d_vs_30d": 0.8917029558454797,
+    "realized_vol_ann_pct": 87.75617170114005,
+    "max_drawdown_30d_pct": 26.67395664092088,
+    "volume_trend_7d_vs_30d": 0.6487927826973223,
     "ohlc_candles_30d": 180
    },
    "dex_solana": {
-    "markets": 8,
-    "depth2pct_usd": 1877,
-    "best_spread_pct": 0.625832,
+    "markets": 7,
+    "depth2pct_usd": 1858,
+    "best_spread_pct": 0.626686,
     "venues": [
      "Orca"
     ]
@@ -636,38 +636,18 @@
    "id": "render-token",
    "symbol": "RENDER",
    "name": "Render",
-   "current_price": 1.086,
-   "market_cap": 604748281,
-   "fully_diluted_valuation": 611043662,
-   "total_volume": 25819456,
-   "price_change_percentage_24h": -0.35551,
-   "price_change_percentage_7d": -16.6762,
-   "price_change_percentage_30d": -28.8061,
-   "ath_change_percentage": -91.97394,
-   "high_24h": 1.1,
-   "low_24h": 1.053,
+   "current_price": 1.056,
+   "market_cap": 587595591,
+   "fully_diluted_valuation": 593644118,
+   "total_volume": 13618682,
+   "price_change_percentage_24h": 0.05328,
+   "price_change_percentage_7d": -2.593,
+   "price_change_percentage_30d": -30.6524,
+   "ath_change_percentage": -92.2014,
+   "high_24h": 1.079,
+   "low_24h": 1.046,
    "history_30d": {
     "daily_closes": [
-     {
-      "date": "2026-11-08",
-      "close": 1.5194661391896502
-     },
-     {
-      "date": "2026-11-09",
-      "close": 1.586181307811853
-     },
-     {
-      "date": "2026-11-10",
-      "close": 1.605059074507547
-     },
-     {
-      "date": "2026-11-11",
-      "close": 1.551243835807211
-     },
-     {
-      "date": "2026-11-12",
-      "close": 1.5201356446256626
-     },
      {
       "date": "2026-11-13",
       "close": 1.51791866844351
@@ -770,18 +750,38 @@
      },
      {
       "date": "2026-12-08",
-      "close": 1.0870528990948765
+      "close": 1.0793234055130694
+     },
+     {
+      "date": "2026-12-09",
+      "close": 1.1163519292670345
+     },
+     {
+      "date": "2026-12-10",
+      "close": 1.069839805788209
+     },
+     {
+      "date": "2026-12-11",
+      "close": 1.0558535591360243
+     },
+     {
+      "date": "2026-12-12",
+      "close": 1.0574964304412935
+     },
+     {
+      "date": "2026-12-13",
+      "close": 1.055828509220648
      }
     ],
-    "realized_vol_ann_pct": 98.6455939684846,
-    "max_drawdown_30d_pct": 37.763912446616494,
-    "volume_trend_7d_vs_30d": 1.2594708288292398,
+    "realized_vol_ann_pct": 97.896776961834,
+    "max_drawdown_30d_pct": 34.19107415561643,
+    "volume_trend_7d_vs_30d": 0.7454722125066263,
     "ohlc_candles_30d": 180
    },
    "dex_solana": {
     "markets": 4,
-    "depth2pct_usd": 8158,
-    "best_spread_pct": 0.60437,
+    "depth2pct_usd": 8240,
+    "best_spread_pct": 0.604364,
     "venues": [
      "Orca"
     ]
@@ -791,38 +791,18 @@
    "id": "bonk",
    "symbol": "BONK",
    "name": "Bonk",
-   "current_price": 0.00000194,
-   "market_cap": 170272535,
-   "fully_diluted_valuation": 170272535,
-   "total_volume": 20207538,
-   "price_change_percentage_24h": -0.56806,
-   "price_change_percentage_7d": -11.3276,
-   "price_change_percentage_30d": -30.3643,
-   "ath_change_percentage": -96.67747,
-   "high_24h": 0.00000202,
-   "low_24h": 0.00000191,
+   "current_price": 0.00000188,
+   "market_cap": 165449642,
+   "fully_diluted_valuation": 165449642,
+   "total_volume": 10226620,
+   "price_change_percentage_24h": -0.11913,
+   "price_change_percentage_7d": -0.9734,
+   "price_change_percentage_30d": -30.3836,
+   "ath_change_percentage": -96.76924,
+   "high_24h": 0.00000191,
+   "low_24h": 0.00000186,
    "history_30d": {
     "daily_closes": [
-     {
-      "date": "2026-11-08",
-      "close": 0.000002679285853401771
-     },
-     {
-      "date": "2026-11-09",
-      "close": 0.0000028059070198076737
-     },
-     {
-      "date": "2026-11-10",
-      "close": 0.000002816023803111047
-     },
-     {
-      "date": "2026-11-11",
-      "close": 0.0000027452264718294684
-     },
-     {
-      "date": "2026-11-12",
-      "close": 0.0000027224950926094705
-     },
      {
       "date": "2026-11-13",
       "close": 0.000002685728850619715
@@ -925,18 +905,38 @@
      },
      {
       "date": "2026-12-08",
-      "close": 0.0000019347672018975606
+      "close": 0.000001891859411923807
+     },
+     {
+      "date": "2026-12-09",
+      "close": 0.000001900739119098051
+     },
+     {
+      "date": "2026-12-10",
+      "close": 0.0000018549432355089963
+     },
+     {
+      "date": "2026-12-11",
+      "close": 0.0000018828314145454344
+     },
+     {
+      "date": "2026-12-12",
+      "close": 0.000001888870780319275
+     },
+     {
+      "date": "2026-12-13",
+      "close": 0.0000018871390135256827
      }
     ],
-    "realized_vol_ann_pct": 111.67645458320482,
-    "max_drawdown_30d_pct": 38.584199665080234,
-    "volume_trend_7d_vs_30d": 1.163837428023603,
+    "realized_vol_ann_pct": 110.35584906973153,
+    "max_drawdown_30d_pct": 35.60468489202,
+    "volume_trend_7d_vs_30d": 0.6593415097182865,
     "ohlc_candles_30d": 180
    },
    "dex_solana": {
-    "markets": 9,
-    "depth2pct_usd": 14208,
-    "best_spread_pct": 0.604355,
+    "markets": 8,
+    "depth2pct_usd": 13744,
+    "best_spread_pct": 0.604397,
     "venues": [
      "Orca"
     ]
@@ -946,38 +946,18 @@
    "id": "jito-governance-token",
    "symbol": "JTO",
    "name": "Jito",
-   "current_price": 0.159127,
-   "market_cap": 87888678,
-   "fully_diluted_valuation": 159129977,
-   "total_volume": 10644750,
-   "price_change_percentage_24h": -0.71414,
-   "price_change_percentage_7d": -33.0833,
-   "price_change_percentage_30d": -51.3779,
-   "ath_change_percentage": -97.35386,
-   "high_24h": 0.163658,
-   "low_24h": 0.154846,
+   "current_price": 0.155196,
+   "market_cap": 85715754,
+   "fully_diluted_valuation": 155196798,
+   "total_volume": 13145220,
+   "price_change_percentage_24h": 1.61021,
+   "price_change_percentage_7d": -6.5016,
+   "price_change_percentage_30d": -49.8066,
+   "ath_change_percentage": -97.41922,
+   "high_24h": 0.159576,
+   "low_24h": 0.151989,
    "history_30d": {
     "daily_closes": [
-     {
-      "date": "2026-11-08",
-      "close": 0.31779951446973786
-     },
-     {
-      "date": "2026-11-09",
-      "close": 0.33545382446248045
-     },
-     {
-      "date": "2026-11-10",
-      "close": 0.33202796787546046
-     },
-     {
-      "date": "2026-11-11",
-      "close": 0.32383033596299926
-     },
-     {
-      "date": "2026-11-12",
-      "close": 0.32055888231346413
-     },
      {
       "date": "2026-11-13",
       "close": 0.30426650984296955
@@ -1080,18 +1060,38 @@
      },
      {
       "date": "2026-12-08",
-      "close": 0.1590372632857385
+      "close": 0.1557213551812622
+     },
+     {
+      "date": "2026-12-09",
+      "close": 0.1523034893303715
+     },
+     {
+      "date": "2026-12-10",
+      "close": 0.15485435466899172
+     },
+     {
+      "date": "2026-12-11",
+      "close": 0.15361427073811848
+     },
+     {
+      "date": "2026-12-12",
+      "close": 0.15532678632794303
+     },
+     {
+      "date": "2026-12-13",
+      "close": 0.15519548029196595
      }
     ],
-    "realized_vol_ann_pct": 130.86662824712215,
-    "max_drawdown_30d_pct": 53.60613379548618,
-    "volume_trend_7d_vs_30d": 1.0616138800914456,
+    "realized_vol_ann_pct": 128.84824363216973,
+    "max_drawdown_30d_pct": 49.944050888487666,
+    "volume_trend_7d_vs_30d": 0.9012364997038332,
     "ohlc_candles_30d": 180
    },
    "dex_solana": {
-    "markets": 9,
-    "depth2pct_usd": 26398,
-    "best_spread_pct": 0.603325,
+    "markets": 8,
+    "depth2pct_usd": 25434,
+    "best_spread_pct": 0.603358,
     "venues": [
      "Orca"
     ]
@@ -1101,38 +1101,18 @@
    "id": "kamino",
    "symbol": "KMNO",
    "name": "Kamino",
-   "current_price": 0.01906189,
-   "market_cap": 117494845,
-   "fully_diluted_valuation": 190580689,
-   "total_volume": 3743600,
-   "price_change_percentage_24h": 0.45774,
-   "price_change_percentage_7d": -18.9949,
-   "price_change_percentage_30d": -42.4601,
-   "ath_change_percentage": -92.30887,
-   "high_24h": 0.01924682,
-   "low_24h": 0.01847333,
+   "current_price": 0.01828143,
+   "market_cap": 113530981,
+   "fully_diluted_valuation": 182810701,
+   "total_volume": 2664480,
+   "price_change_percentage_24h": 0.02661,
+   "price_change_percentage_7d": -4.7175,
+   "price_change_percentage_30d": -38.8908,
+   "ath_change_percentage": -92.62377,
+   "high_24h": 0.01879505,
+   "low_24h": 0.01823748,
    "history_30d": {
     "daily_closes": [
-     {
-      "date": "2026-11-08",
-      "close": 0.032446320940090256
-     },
-     {
-      "date": "2026-11-09",
-      "close": 0.03344052193569205
-     },
-     {
-      "date": "2026-11-10",
-      "close": 0.03218829875420128
-     },
-     {
-      "date": "2026-11-11",
-      "close": 0.0312306059313099
-     },
-     {
-      "date": "2026-11-12",
-      "close": 0.03129243668276063
-     },
      {
       "date": "2026-11-13",
       "close": 0.030434603746967808
@@ -1235,18 +1215,38 @@
      },
      {
       "date": "2026-12-08",
-      "close": 0.01906973974808263
+      "close": 0.019112874651607513
+     },
+     {
+      "date": "2026-12-09",
+      "close": 0.019125920184200448
+     },
+     {
+      "date": "2026-12-10",
+      "close": 0.01834725926348404
+     },
+     {
+      "date": "2026-12-11",
+      "close": 0.01846940208339639
+     },
+     {
+      "date": "2026-12-12",
+      "close": 0.018300344773658935
+     },
+     {
+      "date": "2026-12-13",
+      "close": 0.01828337063816335
      }
     ],
-    "realized_vol_ann_pct": 71.38455998710683,
-    "max_drawdown_30d_pct": 43.53299642545775,
-    "volume_trend_7d_vs_30d": 0.9981828896891959,
+    "realized_vol_ann_pct": 70.14899664975681,
+    "max_drawdown_30d_pct": 39.92571485349167,
+    "volume_trend_7d_vs_30d": 0.6215119392183925,
     "ohlc_candles_30d": 180
    },
    "dex_solana": {
-    "markets": 7,
-    "depth2pct_usd": 55086,
-    "best_spread_pct": 0.602889,
+    "markets": 6,
+    "depth2pct_usd": 52493,
+    "best_spread_pct": 0.602891,
     "venues": [
      "Orca"
     ]
@@ -1256,38 +1256,18 @@
    "id": "raydium",
    "symbol": "RAY",
    "name": "Raydium",
-   "current_price": 1.19,
-   "market_cap": 320987045,
-   "fully_diluted_valuation": 659892652,
-   "total_volume": 16029295,
-   "price_change_percentage_24h": -4.20091,
-   "price_change_percentage_7d": -9.8746,
-   "price_change_percentage_30d": -33.324,
-   "ath_change_percentage": -92.93646,
-   "high_24h": 1.25,
-   "low_24h": 1.18,
+   "current_price": 1.11,
+   "market_cap": 299812953,
+   "fully_diluted_valuation": 616077313,
+   "total_volume": 10294844,
+   "price_change_percentage_24h": 0.4329,
+   "price_change_percentage_7d": -11.1894,
+   "price_change_percentage_30d": -26.9542,
+   "ath_change_percentage": -93.405,
+   "high_24h": 1.13,
+   "low_24h": 1.093,
    "history_30d": {
     "daily_closes": [
-     {
-      "date": "2026-11-08",
-      "close": 1.6603914543732148
-     },
-     {
-      "date": "2026-11-09",
-      "close": 1.7659340179688063
-     },
-     {
-      "date": "2026-11-10",
-      "close": 1.620920506701427
-     },
-     {
-      "date": "2026-11-11",
-      "close": 1.6140803133930508
-     },
-     {
-      "date": "2026-11-12",
-      "close": 1.6082559675199304
-     },
      {
       "date": "2026-11-13",
       "close": 1.4865513881710386
@@ -1390,18 +1370,38 @@
      },
      {
       "date": "2026-12-08",
-      "close": 1.1890672664951543
+      "close": 1.1966671238294815
+     },
+     {
+      "date": "2026-12-09",
+      "close": 1.1977008450154178
+     },
+     {
+      "date": "2026-12-10",
+      "close": 1.1505612858069458
+     },
+     {
+      "date": "2026-12-11",
+      "close": 1.136178843807903
+     },
+     {
+      "date": "2026-12-12",
+      "close": 1.1072247503691488
+     },
+     {
+      "date": "2026-12-13",
+      "close": 1.1100626077739315
      }
     ],
-    "realized_vol_ann_pct": 128.6819896083411,
-    "max_drawdown_30d_pct": 40.66324874244944,
-    "volume_trend_7d_vs_30d": 1.4445618975047083,
+    "realized_vol_ann_pct": 121.66670144019804,
+    "max_drawdown_30d_pct": 29.511493248556558,
+    "volume_trend_7d_vs_30d": 0.7650273941056954,
     "ohlc_candles_30d": 180
    },
    "dex_solana": {
     "markets": 11,
-    "depth2pct_usd": 4939,
-    "best_spread_pct": 0.61173,
+    "depth2pct_usd": 4064,
+    "best_spread_pct": 0.610717,
     "venues": [
      "Orca"
     ]
@@ -1411,38 +1411,18 @@
    "id": "orca",
    "symbol": "ORCA",
    "name": "Orca",
-   "current_price": 1.061,
-   "market_cap": 64476420,
-   "fully_diluted_valuation": 79536188,
-   "total_volume": 7683483,
-   "price_change_percentage_24h": -3.59451,
-   "price_change_percentage_7d": -14.8631,
-   "price_change_percentage_30d": -21.2235,
-   "ath_change_percentage": -94.7831,
-   "high_24h": 1.11,
-   "low_24h": 1.037,
+   "current_price": 1.004,
+   "market_cap": 61041216,
+   "fully_diluted_valuation": 75298623,
+   "total_volume": 7461599,
+   "price_change_percentage_24h": -2.04642,
+   "price_change_percentage_7d": -9.5404,
+   "price_change_percentage_30d": -18.9544,
+   "ath_change_percentage": -95.06031,
+   "high_24h": 1.063,
+   "low_24h": 1.007,
    "history_30d": {
     "daily_closes": [
-     {
-      "date": "2026-11-08",
-      "close": 1.325413781042468
-     },
-     {
-      "date": "2026-11-09",
-      "close": 1.3724637804202977
-     },
-     {
-      "date": "2026-11-10",
-      "close": 1.277829247600329
-     },
-     {
-      "date": "2026-11-11",
-      "close": 1.2488046264440738
-     },
-     {
-      "date": "2026-11-12",
-      "close": 1.2230703685288933
-     },
      {
       "date": "2026-11-13",
       "close": 1.226777985335464
@@ -1545,18 +1525,38 @@
      },
      {
       "date": "2026-12-08",
-      "close": 1.060595074480783
+      "close": 1.0596312854991046
+     },
+     {
+      "date": "2026-12-09",
+      "close": 1.034366095458931
+     },
+     {
+      "date": "2026-12-10",
+      "close": 0.9983829957314749
+     },
+     {
+      "date": "2026-12-11",
+      "close": 1.0225303404312434
+     },
+     {
+      "date": "2026-12-12",
+      "close": 1.018111837683201
+     },
+     {
+      "date": "2026-12-13",
+      "close": 1.004192481769168
      }
     ],
-    "realized_vol_ann_pct": 101.8631744459168,
-    "max_drawdown_30d_pct": 25.83462061978958,
-    "volume_trend_7d_vs_30d": 0.8334546150702652,
+    "realized_vol_ann_pct": 99.11330300362529,
+    "max_drawdown_30d_pct": 21.980659096666532,
+    "volume_trend_7d_vs_30d": 0.745827967923207,
     "ohlc_candles_30d": 180
    },
    "dex_solana": {
     "markets": 15,
-    "depth2pct_usd": 67638,
-    "best_spread_pct": 0.603396,
+    "depth2pct_usd": 65296,
+    "best_spread_pct": 0.603416,
     "venues": [
      "Orca"
     ]
@@ -1566,38 +1566,18 @@
    "id": "drift-protocol",
    "symbol": "DRIFT",
    "name": "Drift Protocol",
-   "current_price": 0.0075731,
-   "market_cap": 5566820,
-   "fully_diluted_valuation": 7583251,
-   "total_volume": 2127656,
-   "price_change_percentage_24h": 2.14759,
-   "price_change_percentage_7d": -23.4329,
-   "price_change_percentage_30d": -37.6717,
-   "ath_change_percentage": -99.70921,
-   "high_24h": 0.00772062,
-   "low_24h": 0.00724497,
+   "current_price": 0.00681287,
+   "market_cap": 5001001,
+   "fully_diluted_valuation": 6812481,
+   "total_volume": 1541082,
+   "price_change_percentage_24h": -3.08047,
+   "price_change_percentage_7d": -6.0592,
+   "price_change_percentage_30d": -39.8383,
+   "ath_change_percentage": -99.7384,
+   "high_24h": 0.0072714,
+   "low_24h": 0.00675943,
    "history_30d": {
     "daily_closes": [
-     {
-      "date": "2026-11-08",
-      "close": 0.011647191691364401
-     },
-     {
-      "date": "2026-11-09",
-      "close": 0.012062353002200309
-     },
-     {
-      "date": "2026-11-10",
-      "close": 0.011885632355404198
-     },
-     {
-      "date": "2026-11-11",
-      "close": 0.011324447085801598
-     },
-     {
-      "date": "2026-11-12",
-      "close": 0.011357110695987596
-     },
      {
       "date": "2026-11-13",
       "close": 0.011117179018924209
@@ -1700,18 +1680,38 @@
      },
      {
       "date": "2026-12-08",
-      "close": 0.007580917789208288
+      "close": 0.0080480168016425
+     },
+     {
+      "date": "2026-12-09",
+      "close": 0.0074879139883044475
+     },
+     {
+      "date": "2026-12-10",
+      "close": 0.006960983829562718
+     },
+     {
+      "date": "2026-12-11",
+      "close": 0.007103873933820147
+     },
+     {
+      "date": "2026-12-12",
+      "close": 0.007071707260904153
+     },
+     {
+      "date": "2026-12-13",
+      "close": 0.006819484417460677
      }
     ],
-    "realized_vol_ann_pct": 145.92535893108982,
-    "max_drawdown_30d_pct": 47.60226339987877,
-    "volume_trend_7d_vs_30d": 1.163945122319287,
+    "realized_vol_ann_pct": 151.3852676307764,
+    "max_drawdown_30d_pct": 43.14744825903372,
+    "volume_trend_7d_vs_30d": 1.0835950054017072,
     "ohlc_candles_30d": 180
    },
    "dex_solana": {
     "markets": 2,
-    "depth2pct_usd": 549,
-    "best_spread_pct": 0.760602,
+    "depth2pct_usd": 505,
+    "best_spread_pct": 0.729059,
     "venues": [
      "Orca"
     ]
@@ -1721,38 +1721,18 @@
    "id": "tensor",
    "symbol": "TNSR",
    "name": "Tensor",
-   "current_price": 0.01472928,
-   "market_cap": 10930088,
-   "fully_diluted_valuation": 14709005,
-   "total_volume": 5817526,
-   "price_change_percentage_24h": -1.31445,
-   "price_change_percentage_7d": -21.1333,
-   "price_change_percentage_30d": -41.4191,
-   "ath_change_percentage": -99.34032,
-   "high_24h": 0.01506127,
-   "low_24h": 0.01426423,
+   "current_price": 0.01608423,
+   "market_cap": 11954602,
+   "fully_diluted_valuation": 16087729,
+   "total_volume": 47744460,
+   "price_change_percentage_24h": 6.68535,
+   "price_change_percentage_7d": 7.1095,
+   "price_change_percentage_30d": -35.3654,
+   "ath_change_percentage": -99.27963,
+   "high_24h": 0.02124988,
+   "low_24h": 0.01502634,
    "history_30d": {
     "daily_closes": [
-     {
-      "date": "2026-11-08",
-      "close": 0.024052906796757416
-     },
-     {
-      "date": "2026-11-09",
-      "close": 0.02479027687761958
-     },
-     {
-      "date": "2026-11-10",
-      "close": 0.024645413463227083
-     },
-     {
-      "date": "2026-11-11",
-      "close": 0.024462218266815744
-     },
-     {
-      "date": "2026-11-12",
-      "close": 0.02501718940599641
-     },
      {
       "date": "2026-11-13",
       "close": 0.024517025256856412
@@ -1855,12 +1835,32 @@
      },
      {
       "date": "2026-12-08",
-      "close": 0.014727224102259757
+      "close": 0.014647978124285383
+     },
+     {
+      "date": "2026-12-09",
+      "close": 0.014515402869651712
+     },
+     {
+      "date": "2026-12-10",
+      "close": 0.014327784163236138
+     },
+     {
+      "date": "2026-12-11",
+      "close": 0.014708684199409771
+     },
+     {
+      "date": "2026-12-12",
+      "close": 0.01598924527958505
+     },
+     {
+      "date": "2026-12-13",
+      "close": 0.01606585544833802
      }
     ],
-    "realized_vol_ann_pct": 111.98969104231902,
-    "max_drawdown_30d_pct": 44.277320963093395,
-    "volume_trend_7d_vs_30d": 1.421171990389575,
+    "realized_vol_ann_pct": 116.42648833243885,
+    "max_drawdown_30d_pct": 43.14054005038861,
+    "volume_trend_7d_vs_30d": 3.210552797716217,
     "ohlc_candles_30d": 180
    },
    "dex_solana": {
@@ -1873,64 +1873,64 @@
  ],
  "fresh_solana_pools": [
   {
-   "name": "Blip / WBTC",
-   "reserve_usd": 44875.0479,
-   "volume_24h_usd": 618833.766219255,
-   "price_change_24h_pct": -39.615
+   "name": "CONCENTRIC / SOL",
+   "reserve_usd": 17684.2765,
+   "volume_24h_usd": 2662033.17129121,
+   "price_change_24h_pct": 125.663
   },
   {
-   "name": "CLAUDIA / SOL",
-   "reserve_usd": 522789.3101,
-   "volume_24h_usd": 1327026.72297626,
-   "price_change_24h_pct": 24.081
+   "name": "BEAT / SOL",
+   "reserve_usd": 69277.6373,
+   "volume_24h_usd": 4292676.30259352,
+   "price_change_24h_pct": -61.838
   },
   {
-   "name": "SANTAHAT / SOL",
-   "reserve_usd": 32481.0679,
-   "volume_24h_usd": 3057348.7888454,
-   "price_change_24h_pct": 732.508
+   "name": "FAUCAT / SOL",
+   "reserve_usd": 14508.9138,
+   "volume_24h_usd": 1227596.05141228,
+   "price_change_24h_pct": -66.317
   },
   {
-   "name": "Poppy / SOL",
-   "reserve_usd": 35204.5258,
-   "volume_24h_usd": 2470378.18290501,
-   "price_change_24h_pct": 895.837
+   "name": "Punch / SOL",
+   "reserve_usd": 393510.6752,
+   "volume_24h_usd": 2013701.59693012,
+   "price_change_24h_pct": 40.448
   },
   {
-   "name": "QBTC / SOL",
-   "reserve_usd": 13590.7365,
-   "volume_24h_usd": 185973.513794095,
-   "price_change_24h_pct": -69.508
+   "name": "hacked / SOL",
+   "reserve_usd": 26899.537,
+   "volume_24h_usd": 349869.844732266,
+   "price_change_24h_pct": -64.78
   },
   {
-   "name": "BITCOINER / WBTC",
-   "reserve_usd": 35995.5162,
-   "volume_24h_usd": 994442.594821239,
-   "price_change_24h_pct": -33.713
+   "name": "BRUME / SOL",
+   "reserve_usd": 16908.2836,
+   "volume_24h_usd": 1378027.51118378,
+   "price_change_24h_pct": 229.92
   },
   {
-   "name": "mihao / SOL",
-   "reserve_usd": 216024.2147,
-   "volume_24h_usd": 676473.92937968,
-   "price_change_24h_pct": 14.353
+   "name": "CALYPSO / ANT",
+   "reserve_usd": 93537.7826,
+   "volume_24h_usd": 1988531.35393179,
+   "price_change_24h_pct": -54.328
   },
   {
-   "name": "Pois / SOL",
-   "reserve_usd": 116092.6607,
-   "volume_24h_usd": 585548.203545235,
-   "price_change_24h_pct": -23.529
+   "name": "ZK256 / SOL",
+   "reserve_usd": 19140.7247,
+   "volume_24h_usd": 2010255.67696864,
+   "price_change_24h_pct": 206.103
   },
   {
-   "name": "SATINU / SOL",
-   "reserve_usd": 79323.2199,
-   "volume_24h_usd": 2521877.3009404,
-   "price_change_24h_pct": 120.004
+   "name": "PENGUIN / SOL",
+   "reserve_usd": 228321.7179,
+   "volume_24h_usd": 636542.388605063,
+   "price_change_24h_pct": 107.844
   },
   {
-   "name": "Pistacio / SOL",
-   "reserve_usd": 37997.8581,
-   "volume_24h_usd": 906146.09703655,
-   "price_change_24h_pct": 179.008
+   "name": "TWO / SOL",
+   "reserve_usd": 85377.1187,
+   "volume_24h_usd": 574416.169885967,
+   "price_change_24h_pct": -14.363
   }
  ]
 }
