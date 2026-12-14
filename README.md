@@ -16,7 +16,7 @@ v1 scored Solana long-tail tokens from a single 24h snapshot (liquidity ratio, s
 - **7d/30d trend context** (`markets?price_change_percentage=24h,7d,30d`) and a 30d sparkline per token.
 - **Fresh-pool discovery**: trending Solana pools (`onchain/networks/solana/trending_pools`) with a thin-reserve + hot-move trap flag.
 
-Verified effect on live 8 Dec 2026 data (same inputs, v1 vs v2): JTO 65 → 48 (131% annualized vol, 53.6% drawdown), DRIFT 57 → 42 (146% vol, $549 DEX depth), TNSR 58 → 43 (no Raydium/Orca depth), BONK 66 → 58; HNT 35 → 47 (v1 over-penalized one 24h move). Risk band changed for 3 of 12 tokens. Reproduce with `node scripts/test-v2.mjs`.
+Verified effect on the refreshed 14 Dec 2026 Analyst snapshot (same inputs, v1 vs v2): JTO 64 → 49 (129% annualized vol, 49.9% drawdown), DRIFT 55 → 42 (151% vol, only $505 of ±2% Raydium/Orca DEX depth, vs $65,296 for ORCA and $52,493 for KMNO), TNSR 49 → 44 (no Raydium/Orca depth), BONK 53 → 52; HNT 33 → 45 (v1 over-penalized one 24h move). Risk band changed for 3 of 12 tokens. Reproduce with `node scripts/test-v2.mjs` and `node scripts/render-test.mjs` (both pass on this snapshot).
 
 ## Key safety architecture
 
